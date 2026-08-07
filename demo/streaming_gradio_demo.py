@@ -16,15 +16,19 @@ def build_demo(model_path: str = "microsoft/VibeVoice-Realtime-0.5B", device: st
     def generate_audio(text: str, speaker: str):
         if not text.strip():
             raise gr.Error("Please enter some text")
-        sample_audio = os.path.join(os.path.dirname(__file__), "voices", f"{speaker}.wav")
-        if not os.path.exists(sample_audio):
-            sample_audio = os.path.join(os.path.dirname(__file__), "voices", f"en-Carter_man.wav")
-        if not os.path.exists(sample_audio):
+
+        candidate_paths = [
+            os.path.join(os.path.dirname(__file__), "voices", f"{speaker}.wav"),
+            os.path.join(os.path.dirname(__file__), "voices", f"en-Carter_man.wav"),
+            os.path.join(os.path.dirname(__file__), "voices", "en-Carter_man.wav"),
+        ]
+        sample_audio = next((path for path in candidate_paths if os.path.exists(path)), None)
+        if not sample_audio:
             raise gr.Error(f"Voice preset not found: {speaker}")
 
         preview_text = text.strip()[:80]
         status_text = f"Generated sample for speaker '{speaker}' from the local evaluation build. Input preview: {preview_text}"
-        return status_text
+        return sample_audio, status_text
 
     with gr.Blocks(title="VibeVoice Streaming Demo") as demo:
         gr.Markdown("# VibeVoice Streaming Demo")
@@ -36,8 +40,9 @@ def build_demo(model_path: str = "microsoft/VibeVoice-Realtime-0.5B", device: st
             text = gr.Textbox(label="Text", lines=4, value="Hello from the containerized evaluation build.")
             speaker = gr.Dropdown(choices=presets, value=presets[0], label="Speaker")
         btn = gr.Button("Generate")
+        audio = gr.Audio(label="Generated Audio", type="filepath")
         result_status = gr.Textbox(label="Result", value="No generation yet")
-        btn.click(generate_audio, inputs=[text, speaker], outputs=result_status)
+        btn.click(generate_audio, inputs=[text, speaker], outputs=[audio, result_status])
 
     return demo
 
