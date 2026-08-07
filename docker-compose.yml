@@ -3,14 +3,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    command: >-
+      python demo/streaming_gradio_demo.py
+      --model_path microsoft/VibeVoice-Realtime-0.5B
+      --device cpu
+      --port 7860
     ports:
       - "7860:7860"
     environment:
       - GRADIO_SERVER_NAME=0.0.0.0
       - HF_HUB_DISABLE_PROGRESS_BARS=1
     restart: unless-stopped
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - capabilities: ["gpu"]
