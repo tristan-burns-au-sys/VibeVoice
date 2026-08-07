@@ -21,4 +21,4 @@ RUN pip install --upgrade pip && pip install -e .
 
 EXPOSE 7860
 
-CMD ["python", "demo/gradio_demo.py", "--model_path", "vibevoice/VibeVoice-1.5B", "--port", "7860"]
+CMD ["python", "demo/streaming_gradio_demo.py", "--model_path", "microsoft/VibeVoice-Realtime-0.5B", "--device", "cpu", "--port", "7860"]
