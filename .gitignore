@@ -176,3 +176,14 @@ tags
 exp
 .gradio/
 MSFT-VV
+
+# Any-depth runtime state, dependencies, Python caches, build and test artifacts
+_ops/
+graphify-out/
+node_modules/
+test-results/
+
+# Force-track ring reference template
+.env.*
+!.env.example
+!.env.ring-ref
