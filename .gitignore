@@ -187,3 +187,21 @@ test-results/
 .env.*
 !.env.example
 !.env.ring-ref
+
+# OS, tool caches, ops & transient runtime files
+Thumbs.db
+*.bak
+*.tmp
+*.orig
+*.db-wal
+*.db-shm
+.ace/
+**/_ops/
+**/.fsp/logs/
+!.fsp/manifest.json
+!.fsp/packages.json
+.agents/backups/
+.opencode/backups/
+**/.opencode-context-engine/logs/
+report.sarif
+deptry_report*.json
